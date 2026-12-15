@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg2)"/>
+  <circle cx="140" cy="95" r="130" fill="#818cf8" opacity="0.18"/>
+  <circle cx="690" cy="360" r="150" fill="#22d3ee" opacity="0.14"/>
+  <!-- Stage Projector Screen -->
+  <rect x="160" y="52" width="480" height="230" rx="14" fill="#0f172a" stroke="#a5b4fc" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="192" y="82" width="180" height="22" rx="6" fill="#4f46e5"/>
+  <text x="282" y="98" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">WINTER HACKATHON 2026</text>
+  <!-- App Metric Bars on screen -->
+  <rect x="192" y="122" width="200" height="130" rx="10" fill="#1e293b"/>
+  <rect x="214" y="200" width="28" height="36" rx="4" fill="#38bdf8"/>
+  <rect x="256" y="175" width="28" height="61" rx="4" fill="#818cf8"/>
+  <rect x="298" y="148" width="28" height="88" rx="4" fill="#34d399"/>
+  <rect x="340" y="164" width="28" height="72" rx="4" fill="#f472b6"/>
+  <!-- Prototype wireframe on right of screen -->
+  <rect x="414" y="122" width="194" height="130" rx="10" fill="#1e293b"/>
+  <circle cx="450" cy="156" r="16" fill="#22d3ee"/>
+  <rect x="478" y="145" width="108" height="10" rx="5" fill="#e2e8f0"/>
+  <rect x="478" y="163" width="72" height="8" rx="4" fill="#94a3b8"/>
+  <rect x="434" y="190" width="154" height="44" rx="8" fill="#4f46e5" opacity="0.8"/>
+  <!-- Student Presenters silhouettes -->
+  <circle cx="290" cy="316" r="20" fill="#e2e8f0"/>
+  <path d="M256 370c0-18 15-30 34-30s34 12 34 30z" fill="#6366f1"/>
+  <circle cx="400" cy="310" r="22" fill="#f8fafc"/>
+  <path d="M362 370c0-20 17-34 38-34s38 14 38 34z" fill="#22d3ee"/>
+  <circle cx="510" cy="316" r="20" fill="#e2e8f0"/>
+  <path d="M476 370c0-18 15-30 34-30s34 12 34 30z" fill="#34d399"/>
+  <rect x="245" y="384" width="310" height="36" rx="18" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="400" y="407" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">INNOVATION HALL • PITCH NIGHT</text>
+</svg>

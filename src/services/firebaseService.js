@@ -1,10 +1,21 @@
-/* ==========================================================================
-   Firebase Configuration & Data Service
-   Connected to Firebase project: batu-tech-club
-   - Registrations & Contacts are stored in Cloud Firestore.
-   - Member Login checks Firebase Auth and matches registered Student ID
-     from Cloud Firestore `registrations` (or localStorage in Demo Mode).
-   ========================================================================== */
+import { initializeApp } from "firebase/app";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  orderBy,
+  limit,
+  where
+} from "firebase/firestore";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDmqnJGlXFMuBfy54yBozShSa7e8tOOIEg",
@@ -21,25 +32,21 @@ const SESSION_KEY = "batu_session_user";
 let db = null;
 let auth = null;
 
-function isFirebaseConfigured() {
-  return (
-    typeof firebase !== "undefined" &&
-    firebaseConfig.apiKey &&
-    firebaseConfig.apiKey !== "YOUR_API_KEY"
-  );
+export function isFirebaseConfigured() {
+  return Boolean(firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY");
 }
 
 if (isFirebaseConfigured()) {
   try {
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.firestore();
-    auth = firebase.auth();
+    const app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
   } catch (err) {
     console.warn("Firebase initialization warning:", err.message);
   }
 }
 
-/* ---------- Helper: LocalStorage Demo & Session Helpers ---------- */
+/* ---------- LocalStorage Session & Demo Helpers ---------- */
 function readLocalList(key) {
   try {
     return JSON.parse(localStorage.getItem(key) || "[]");
@@ -52,7 +59,7 @@ function writeLocalList(key, list) {
   localStorage.setItem(key, JSON.stringify(list));
 }
 
-function getStoredSessionUser() {
+export function getStoredSessionUser() {
   try {
     const raw = localStorage.getItem(SESSION_KEY);
     return raw ? JSON.parse(raw) : null;
@@ -71,7 +78,7 @@ function setStoredSessionUser(user) {
 }
 
 /* ---------- Firestore: Event Registrations ---------- */
-async function saveRegistration(record) {
+export async function saveRegistration(record) {
   const entry = {
     ...record,
     email: record.email.trim().toLowerCase(),
@@ -79,13 +86,11 @@ async function saveRegistration(record) {
   };
 
   if (db) {
-    await db.collection("registrations").add(entry);
+    await addDoc(collection(db, "registrations"), entry);
 
-    // If Firebase Email/Password Auth is enabled, also create the login account
-    // using the Student ID as the password. Ignore if Auth is not enabled yet.
     if (auth && entry.studentId && entry.studentId.length >= 6) {
       try {
-        await auth.createUserWithEmailAndPassword(entry.email, entry.studentId);
+        await createUserWithEmailAndPassword(auth, entry.email, entry.studentId);
       } catch (authErr) {
         console.info("Firebase Auth sync skipped:", authErr.code || authErr.message);
       }
@@ -100,27 +105,28 @@ async function saveRegistration(record) {
   return { mode: "demo", entry };
 }
 
-async function fetchRegistrations(limitCount = 5) {
+export async function fetchRegistrations(limitCount = 5) {
   if (db) {
-    const snapshot = await db
-      .collection("registrations")
-      .orderBy("createdAt", "desc")
-      .limit(limitCount)
-      .get();
+    const q = query(
+      collection(db, "registrations"),
+      orderBy("createdAt", "desc"),
+      limit(limitCount)
+    );
+    const snapshot = await getDocs(q);
     return snapshot.docs.map((doc) => doc.data());
   }
   return readLocalList("batu_registrations").slice(0, limitCount);
 }
 
 /* ---------- Firestore: Contact Messages ---------- */
-async function saveContactMessage(record) {
+export async function saveContactMessage(record) {
   const entry = {
     ...record,
     createdAt: new Date().toISOString()
   };
 
   if (db) {
-    await db.collection("contacts").add(entry);
+    await addDoc(collection(db, "contacts"), entry);
     return { mode: "firebase", entry };
   }
 
@@ -131,29 +137,24 @@ async function saveContactMessage(record) {
 }
 
 /* ---------- Member Authentication (Email + Student ID as Password) ---------- */
-async function loginWithEmail(email, password) {
+export async function loginWithEmail(email, password) {
   const cleanEmail = email.trim().toLowerCase();
   const cleanPassword = password.trim();
 
-  // 1) Try Firebase Authentication first (if enabled in Firebase Console)
   if (auth) {
     try {
-      const cred = await auth.signInWithEmailAndPassword(cleanEmail, cleanPassword);
+      const cred = await signInWithEmailAndPassword(auth, cleanEmail, cleanPassword);
       const userObj = { email: cred.user.email, source: "firebase-auth" };
       setStoredSessionUser(userObj);
       return { mode: "firebase", user: userObj };
     } catch (authErr) {
-      // Fall through to verify against Firestore `registrations`
       console.info("Falling back to Firestore registration lookup:", authErr.code || authErr.message);
     }
   }
 
-  // 2) Verify email + Student ID directly against Cloud Firestore `registrations`
   if (db) {
-    const snapshot = await db
-      .collection("registrations")
-      .where("email", "==", cleanEmail)
-      .get();
+    const q = query(collection(db, "registrations"), where("email", "==", cleanEmail));
+    const snapshot = await getDocs(q);
 
     const matchedDoc = snapshot.docs.find(
       (doc) => String(doc.data().studentId || "").trim() === cleanPassword
@@ -174,7 +175,6 @@ async function loginWithEmail(email, password) {
     return { mode: "firestore", user: userObj };
   }
 
-  // 3) Local Demo Mode fallback
   const localRegs = readLocalList("batu_registrations");
   const found = localRegs.find(
     (r) =>
@@ -191,10 +191,10 @@ async function loginWithEmail(email, password) {
   return { mode: "demo", user: userObj };
 }
 
-async function logoutUser() {
+export async function logoutUser() {
   if (auth && auth.currentUser) {
     try {
-      await auth.signOut();
+      await signOut(auth);
     } catch {
       // Ignore if Auth is not enabled
     }
@@ -202,11 +202,15 @@ async function logoutUser() {
   setStoredSessionUser(null);
 }
 
-function watchAuthState(callback) {
+export function subscribeToAuth(callback) {
   callback(getStoredSessionUser());
 
+  const handleCustom = (e) => callback(e.detail);
+  window.addEventListener("batu-auth-changed", handleCustom);
+
+  let unsubFirebase = () => {};
   if (auth) {
-    auth.onAuthStateChanged((fbUser) => {
+    unsubFirebase = onAuthStateChanged(auth, (fbUser) => {
       if (fbUser && fbUser.email) {
         const userObj = { email: fbUser.email, source: "firebase-auth" };
         localStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
@@ -216,4 +220,9 @@ function watchAuthState(callback) {
       }
     });
   }
+
+  return () => {
+    window.removeEventListener("batu-auth-changed", handleCustom);
+    unsubFirebase();
+  };
 }

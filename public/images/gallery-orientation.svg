@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg3)"/>
+  <circle cx="680" cy="95" r="130" fill="#6ee7b7" opacity="0.16"/>
+  <circle cx="110" cy="360" r="120" fill="#38bdf8" opacity="0.15"/>
+  <!-- Club Stand Banner -->
+  <rect x="135" y="65" width="150" height="270" rx="12" fill="#0f172a" stroke="#6ee7b7" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="165" y="95" width="90" height="90" rx="18" fill="#10b981"/>
+  <text x="210" y="152" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="800" fill="#042f2e">FS</text>
+  <rect x="155" y="210" width="110" height="12" rx="6" fill="#ffffff"/>
+  <rect x="165" y="234" width="90" height="10" rx="5" fill="#6ee7b7"/>
+  <rect x="165" y="256" width="90" height="10" rx="5" fill="#94a3b8"/>
+  <!-- Welcome Booth Table -->
+  <rect x="330" y="220" width="340" height="115" rx="12" fill="#ffffff" opacity="0.95"/>
+  <rect x="330" y="220" width="340" height="26" rx="10" fill="#0f172a"/>
+  <!-- Laptop & Flyers on Table -->
+  <polygon points="370,220 455,220 445,165 380,165" fill="#1e293b"/>
+  <rect x="386" y="172" width="53" height="38" rx="4" fill="#38bdf8"/>
+  <rect x="495" y="192" width="56" height="28" rx="4" fill="#10b981"/>
+  <rect x="565" y="198" width="56" height="22" rx="4" fill="#fbbf24"/>
+  <!-- Community badges floating -->
+  <rect x="355" y="88" width="290" height="58" rx="12" fill="rgba(15,23,42,0.75)" stroke="#6ee7b7" stroke-opacity="0.5"/>
+  <text x="500" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="800" fill="#ffffff">WELCOME NEW IT STUDENTS</text>
+  <rect x="255" y="378" width="290" height="36" rx="18" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.3)"/>
+  <text x="400" y="401" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">CAMPUS ORIENTATION DAY</text>
+</svg>

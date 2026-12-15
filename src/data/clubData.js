@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Sample Data for BATU Tech Club
-   Centralized data makes it easy to update events, members, news, and FAQs.
+   Sample Data for FIXED Society
+   Centralized ES module imported by React page components.
    ========================================================================== */
 
-const CLUB_DATA = {
+export const CLUB_DATA = {
   events: [
     {
       id: "web-bootcamp",
@@ -16,11 +16,11 @@ const CLUB_DATA = {
       speaker: "Eng. Karim Hassan",
       summary: "Hands-on session covering responsive HTML5, CSS Grid, and interactive JavaScript.",
       description:
-        "Learn how to structure semantic web pages, design responsive layouts that look great on both mobile and desktop, and validate forms cleanly using JavaScript.",
+        "Learn how to structure semantic web pages, design responsive layouts that look great on both mobile and desktop, and validate forms cleanly using JavaScript and React.",
       agenda: [
         "11:00 AM - Semantic HTML & Accessibility",
         "12:00 PM - Responsive CSS Flexbox & Grid",
-        "01:00 PM - JavaScript DOM & Form Validation",
+        "01:00 PM - React Components & Form Validation",
         "01:45 PM - Mini Project Q&A"
       ]
     },
@@ -85,50 +85,51 @@ const CLUB_DATA = {
     {
       name: "Omar Mahmoud",
       initials: "OM",
-      role: "Club President",
-      track: "Web",
-      level: "Second Level - IT",
-      bio: "Leads club strategy, coordinates technical workshops, and mentors front-end teams."
-    },
-    {
-      name: "Nourhan Adel",
-      initials: "NA",
-      role: "Vice President",
+      photo: "images/omar-mahmoud.jpeg",
+      role: "Club Head",
       track: "Board",
-      level: "Third Level - IT",
-      bio: "Manages university event logistics, speaker invitations, and student community outreach."
+      level: "Second Level - IT",
+      bio: "Leads club strategy, coordinates technical workshops, and oversees project teams."
     },
     {
-      name: "Youssef Tarek",
-      initials: "YT",
-      role: "Web Track Lead",
+      name: "Hanen Ahmed",
+      initials: "HA",
+      role: "Member",
       track: "Web",
       level: "Second Level - IT",
-      bio: "Teaches HTML, CSS, JavaScript, and Firebase integration for student course projects."
+      bio: "Contributes to front-end design, HTML/CSS layouts, and responsive user interfaces."
     },
     {
-      name: "Mariam Sherif",
-      initials: "MS",
-      role: "AI & Data Lead",
+      name: "Farida Essam",
+      initials: "FE",
+      role: "Member",
+      track: "Web",
+      level: "Second Level - IT",
+      bio: "Works on React interactivity, form validation, and Firebase data integration."
+    },
+    {
+      name: "Habiba Goda",
+      initials: "HG",
+      role: "Member",
       track: "AI",
-      level: "Third Level - IT",
-      bio: "Organizes Python and machine learning study jams for university undergraduates."
+      level: "Second Level - IT",
+      bio: "Participates in Python study jams, data workshops, and technical content prep."
     },
     {
-      name: "Ahmed Samir",
-      initials: "AS",
-      role: "Security Lead",
+      name: "Kermena Hany",
+      initials: "KH",
+      role: "Member",
       track: "Security",
       level: "Second Level - IT",
-      bio: "Runs CTF challenges and web security awareness sessions on campus."
+      bio: "Focuses on safe coding practices, input validation checks, and campus CTF events."
     },
     {
-      name: "Hana Mostafa",
-      initials: "HM",
-      role: "Events Coordinator",
+      name: "Aya Roshdy",
+      initials: "AR",
+      role: "Member",
       track: "Board",
       level: "Second Level - IT",
-      bio: "Handles registrations, attendance tracking, and post-event feedback."
+      bio: "Coordinates event registrations, student outreach, and club activity documentation."
     }
   ],
 
@@ -140,16 +141,16 @@ const CLUB_DATA = {
       date: "2026-12-12",
       summary: "Seats are now open for Second Level IT students to join our hands-on Web Development I prep bootcamp.",
       content:
-        "We are excited to announce our upcoming Modern Web Development Bootcamp in Lab 3. Participants will build a multi-page responsive site from scratch and connect forms to Firebase."
+        "We are excited to announce our upcoming Modern Web Development Bootcamp in Lab 3. Participants will build a multi-page responsive React app and connect forms to Firebase."
     },
     {
       id: "news-2",
-      title: "BATU Tech Club Wins 1st Place at Regional Tech Fair",
+      title: "FIXED Society Wins 1st Place at Regional Tech Fair",
       category: "Achievement",
       date: "2026-12-05",
       summary: "Our student web team presented a smart campus attendance portal and earned top honors.",
       content:
-        "Four members of the BATU Tech Club represented the Faculty of Industrial Technology and Energy and won 1st place for clean UI design and real-time cloud synchronization."
+        "Members of FIXED Society represented the Faculty of Industrial Technology and Energy and won 1st place for clean UI design and real-time cloud synchronization."
     },
     {
       id: "news-3",
@@ -165,7 +166,7 @@ const CLUB_DATA = {
       title: "Call for Volunteer Mentors for Spring Semester",
       category: "Announcement",
       date: "2026-11-18",
-      summary: "Passionate about web design, UI/UX, or JavaScript? Apply to mentor incoming first-year students.",
+      summary: "Passionate about web design, UI/UX, or React? Apply to mentor incoming first-year students.",
       content:
         "Mentors help run weekly office hours and review student code. Reach out through our Contact page to volunteer."
     }
@@ -176,49 +177,49 @@ const CLUB_DATA = {
       title: "Web Bootcamp Lab Session",
       category: "Workshops",
       date: "November 2026",
-      color: "linear-gradient(135deg, #1d4ed8, #3b82f6)",
+      image: "images/gallery-bootcamp.svg",
       caption: "Students building responsive grid layouts during our Saturday lab workshop."
     },
     {
       title: "Hackathon Pitch Night",
       category: "Competitions",
       date: "October 2026",
-      color: "linear-gradient(135deg, #0f766e, #14b8a6)",
+      image: "images/gallery-hackathon.svg",
       caption: "Teams presenting live prototypes to faculty judges in Innovation Hall."
     },
     {
       title: "Club Orientation Day",
       category: "Community",
       date: "September 2026",
-      color: "linear-gradient(135deg, #7c3aed, #a855f7)",
+      image: "images/gallery-orientation.svg",
       caption: "Welcoming new IT students at the Faculty of Industrial Technology and Energy."
     },
     {
       title: "Firebase Study Jam",
       category: "Workshops",
       date: "November 2026",
-      color: "linear-gradient(135deg, #b45309, #f59e0b)",
-      caption: "Connecting static web projects to Firestore and Firebase Authentication."
+      image: "images/gallery-firebase.svg",
+      caption: "Connecting web projects to Firestore and Firebase Authentication."
     },
     {
       title: "Regional Tech Fair Award",
       category: "Competitions",
       date: "December 2026",
-      color: "linear-gradient(135deg, #be123c, #f43f5e)",
+      image: "images/gallery-award.svg",
       caption: "Celebrating our club team winning first place in the student web showcase."
     },
     {
       title: "Weekly Code Review Circle",
       category: "Community",
       date: "December 2026",
-      color: "linear-gradient(135deg, #1e293b, #475569)",
-      caption: "Peer-to-peer HTML, CSS, and JavaScript code reviews before final exams."
+      image: "images/gallery-codereview.svg",
+      caption: "Peer-to-peer HTML, CSS, JavaScript, and React code reviews before final exams."
     }
   ],
 
   faqs: [
     {
-      q: "Who can join the BATU Tech Club?",
+      q: "Who can join FIXED Society?",
       a: "All students at Borg El Arab Technological University, especially in the Information Technology Department, are welcome to join our events and tracks."
     },
     {
@@ -227,15 +228,15 @@ const CLUB_DATA = {
     },
     {
       q: "How do I register for an upcoming event?",
-      a: "Go to the Events page, choose the event you want, and click 'Register Now' — or go directly to the Registration page and submit your details."
+      a: "Go to the Events page, choose the event you want, and click 'Register' — or go directly to the Registration page and submit your details."
     },
     {
       q: "Do I need prior coding experience?",
-      a: "Not at all. We offer beginner-friendly tracks starting from basic HTML & CSS up to JavaScript and Firebase cloud apps."
+      a: "Not at all. We offer beginner-friendly tracks starting from basic HTML & CSS up to JavaScript, React, and Firebase cloud apps."
     },
     {
       q: "How is my form data stored?",
-      a: "When connected to Firebase, registrations and contact messages are saved securely in Cloud Firestore, and members can sign in via Firebase Authentication."
+      a: "Registrations and contact messages are saved in Google Cloud Firestore, and members sign in using their registered email and Student ID."
     }
   ]
 };

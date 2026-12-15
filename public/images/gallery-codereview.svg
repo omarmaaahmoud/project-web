@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg6)"/>
+  <circle cx="650" cy="95" r="120" fill="#34d399" opacity="0.14"/>
+  <circle cx="150" cy="340" r="120" fill="#60a5fa" opacity="0.14"/>
+  <!-- Diff / Code Review Card -->
+  <rect x="145" y="65" width="510" height="285" rx="14" fill="#090d16" stroke="#475569" stroke-width="2"/>
+  <rect x="145" y="65" width="510" height="40" rx="14" fill="#1e293b"/>
+  <text x="172" y="90" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#e2e8f0">PR #14 • Peer Code Review Circle</text>
+  <rect x="530" y="76" width="102" height="20" rx="10" fill="#059669"/>
+  <text x="581" y="90" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">APPROVED</text>
+  <!-- Diff lines -->
+  <rect x="170" y="126" width="460" height="28" rx="6" fill="rgba(239, 68, 68, 0.16)"/>
+  <text x="184" y="145" font-family="Consolas, monospace" font-size="13" fill="#fca5a5">- const btn = document.querySelector(".old-btn");</text>
+  <rect x="170" y="164" width="460" height="28" rx="6" fill="rgba(16, 185, 129, 0.18)"/>
+  <text x="184" y="183" font-family="Consolas, monospace" font-size="13" fill="#6ee7b7">+ const btn = e.target.closest("[data-event-filter]");</text>
+  <rect x="170" y="202" width="460" height="28" rx="6" fill="rgba(16, 185, 129, 0.18)"/>
+  <text x="184" y="221" font-family="Consolas, monospace" font-size="13" fill="#6ee7b7">+ renderFilteredEvents(activeCategory, query);</text>
+  <!-- Reviewer Avatars -->
+  <circle cx="200" cy="292" r="24" fill="#2563eb"/>
+  <text x="200" y="298" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">OM</text>
+  <circle cx="260" cy="292" r="24" fill="#059669"/>
+  <text x="260" y="298" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">HA</text>
+  <circle cx="320" cy="292" r="24" fill="#4f46e5"/>
+  <text x="320" y="298" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">FE</text>
+  <circle cx="380" cy="292" r="24" fill="#0284c7"/>
+  <text x="380" y="298" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#ffffff">KH</text>
+  <text x="424" y="297" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#94a3b8">4 reviewers signed off</text>
+  <rect x="245" y="382" width="310" height="36" rx="18" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.28)"/>
+  <text x="400" y="405" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">WEEKLY CODE REVIEW CIRCLE</text>
+</svg>
