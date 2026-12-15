@@ -21,14 +21,6 @@ export default function TopBar({ onOpenSidebar }) {
   return (
     <header className="topbar">
       <div className="topbar-left">
-        <button
-          type="button"
-          className="topbar-menu-btn"
-          aria-label="Open menu"
-          onClick={onOpenSidebar}
-        >
-          ☰
-        </button>
         <div>
           <span className="topbar-crumb">FIXED Society /</span>
           <strong className="topbar-title">{pageTitle}</strong>
@@ -40,6 +32,14 @@ export default function TopBar({ onOpenSidebar }) {
         <Link to="/register" className="btn btn-primary btn-sm">
           + Join Event
         </Link>
+        <button
+          type="button"
+          className="topbar-menu-btn"
+          aria-label="Open menu"
+          onClick={onOpenSidebar}
+        >
+          ☰
+        </button>
       </div>
     </header>
   );
