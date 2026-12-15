@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATU Tech Club | Event Registration</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="register">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">BT</span>
+        <span>BATU Tech Club</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="members.html">Members</a>
+        <a href="news.html">News</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html" class="nav-cta">Register</a>
+        <a href="login.html" id="navAuthLink">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Event Registration</h1>
+        <p>Reserve your seat for upcoming BATU Tech Club workshops, seminars, and hackathons.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" style="align-items: start;">
+        <div class="form-card">
+          <h2 style="margin-bottom: 16px;">Student Registration Form</h2>
+          <div id="regAlert" class="alert" role="status"></div>
+
+          <form id="registrationForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="regName">Full Name *</label>
+                <input type="text" id="regName" placeholder="e.g. Omar Mahmoud" required />
+                <span class="error-text"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="regStudentId">Student ID *</label>
+                <input type="text" id="regStudentId" placeholder="e.g. 24010512" required />
+                <span class="error-text"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="regEmail">University Email *</label>
+                <input type="email" id="regEmail" placeholder="student@batechu.edu.eg" required />
+                <span class="error-text"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="regPhone">Phone Number *</label>
+                <input type="tel" id="regPhone" placeholder="01012345678" required />
+                <span class="error-text"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="regLevel">Academic Level *</label>
+                <select id="regLevel" required>
+                  <option value="">-- Select Level --</option>
+                  <option value="First Level">First Level</option>
+                  <option value="Second Level">Second Level</option>
+                  <option value="Third Level">Third Level</option>
+                  <option value="Fourth Level">Fourth Level</option>
+                </select>
+                <span class="error-text"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="regEvent">Select Event *</label>
+                <select id="regEvent" required>
+                  <option value="">-- Choose an Event --</option>
+                </select>
+                <span class="error-text"></span>
+              </div>
+
+              <div class="form-group full">
+                <label for="regNotes">Notes or Experience Level (Optional)</label>
+                <textarea id="regNotes" rows="3" placeholder="Tell us what you hope to learn..."></textarea>
+                <span class="error-text"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Registration</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Recent Registrations</h3>
+          <p>Live list of the latest submitted registrations (synced with Firestore when configured).</p>
+          <div id="recentRegistrations"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>BATU Tech Club</h4>
+        <p style="font-size: 0.9rem;">
+          Information Technology Department – Faculty of Industrial Technology and Energy,
+          Borg El Arab Technological University.
+        </p>
+      </div>
+      <div>
+        <h4>Club Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="members.html">Members</a>
+        <a href="news.html">News</a>
+      </div>
+      <div>
+        <h4>Activities</h4>
+        <a href="events.html">Events</a>
+        <a href="event-details.html">Event Details</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Event Registration</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Member Login</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 BATU Tech Club — Web Development I Project.
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATU Tech Club | Member Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-logo">BT</span>
+        <span>BATU Tech Club</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="members.html">Members</a>
+        <a href="news.html">News</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html" class="nav-cta">Register</a>
+        <a href="login.html" id="navAuthLink">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Member Portal</h1>
+        <p>Sign in using the email and Student ID you submitted on the Registration page.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width: 520px;">
+        <div id="firebaseModeBanner" class="alert alert-info"></div>
+        <div id="authAlert" class="alert" role="status"></div>
+
+        <div class="form-card" id="authFormsBox">
+          <h2 style="margin-bottom: 18px;">Member Login</h2>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="loginEmail">Email Address *</label>
+              <input type="email" id="loginEmail" placeholder="student@batechu.edu.eg" required />
+              <span class="error-text"></span>
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password (Your Student ID) *</label>
+              <input type="password" id="loginPassword" placeholder="Enter your registered Student ID" required />
+              <span class="error-text"></span>
+            </div>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; cursor: pointer;">
+              <input type="checkbox" id="togglePassword" />
+              Show Student ID
+            </label>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+          </form>
+
+          <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-muted); text-align: center;">
+            Haven't registered yet? <a href="register.html" style="color: var(--primary); font-weight: 600; text-decoration: underline;">Register here</a>
+          </p>
+        </div>
+
+        <div class="card" id="signedInBox" style="display: none; text-align: center;">
+          <span class="badge badge-accent" style="margin: 0 auto;">Signed In</span>
+          <h2 style="margin-top: 8px;">Welcome Back!</h2>
+          <p>You are currently signed in as <strong id="signedInEmail"></strong>.</p>
+          <div class="card-footer" style="justify-content: center;">
+            <a href="register.html" class="btn btn-primary">Register for an Event</a>
+            <button type="button" id="logoutBtn" class="btn btn-outline">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>BATU Tech Club</h4>
+        <p style="font-size: 0.9rem;">
+          Information Technology Department – Faculty of Industrial Technology and Energy,
+          Borg El Arab Technological University.
+        </p>
+      </div>
+      <div>
+        <h4>Club Pages</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="members.html">Members</a>
+        <a href="news.html">News</a>
+      </div>
+      <div>
+        <h4>Activities</h4>
+        <a href="events.html">Events</a>
+        <a href="event-details.html">Event Details</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Event Registration</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="login.html">Member Login</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 BATU Tech Club — Web Development I Project.
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
