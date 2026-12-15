@@ -1,26 +1,30 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { CLUB_DATA } from "../data/clubData";
+import { useLanguage } from "../context/LanguageContext";
 
 const STAT_ITEMS = [
-  { target: 240, suffix: "+", label: "Active Students" },
-  { target: 18, suffix: "", label: "Workshops / Year" },
-  { target: 4, suffix: "", label: "Tech Tracks" },
-  { target: 100, suffix: "%", label: "Free to Join" }
+  { target: 240, suffix: "+", key: "statStudents" },
+  { target: 18, suffix: "", key: "statWorkshops" },
+  { target: 4, suffix: "", key: "statTracks" },
+  { target: 100, suffix: "%", key: "statFree" }
 ];
 
-function formatDateBox(isoDate) {
+function formatDateBox(isoDate, isAr) {
   const parts = String(isoDate).split("-");
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthsEn = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const monthsAr = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
   const monthIdx = Number(parts[1]) - 1;
+  const list = isAr ? monthsAr : monthsEn;
   return {
     day: parts[2] || "01",
-    month: months[monthIdx] || "Dec"
+    month: list[monthIdx] || list[11]
   };
 }
 
 export default function HomePage() {
   const [counts, setCounts] = useState(STAT_ITEMS.map(() => 0));
+  const { t, pick, isAr } = useLanguage();
 
   useEffect(() => {
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -49,25 +53,22 @@ export default function HomePage() {
     <>
       <section className="bento-split">
         <div className="hero-bento">
-          <span className="hero-bento-pill">Borg El Arab Technological University</span>
+          <span className="hero-bento-pill">{t("heroUniversity")}</span>
           <div>
-            <h1>Build, Learn, and Innovate with FIXED Society</h1>
-            <p style={{ marginTop: "12px" }}>
-              The official student technology portal at the Faculty of Industrial Technology and Energy.
-              Explore upcoming labs, connect with team leads, and reserve your workshop seat.
-            </p>
+            <h1>{t("heroTitle")}</h1>
+            <p style={{ marginTop: "12px" }}>{t("heroDesc")}</p>
           </div>
           <div className="hero-bento-actions">
-            <Link to="/register" className="btn btn-white">Register for an Event</Link>
-            <Link to="/events" className="btn btn-outline-white">Browse Schedule</Link>
+            <Link to="/register" className="btn btn-white">{t("heroCtaRegister")}</Link>
+            <Link to="/events" className="btn btn-outline-white">{t("heroCtaSchedule")}</Link>
           </div>
         </div>
 
         <div className="stats-bento">
           {STAT_ITEMS.map((stat, idx) => (
-            <div className="stat-tile" key={stat.label}>
+            <div className="stat-tile" key={stat.key}>
               <strong>{counts[idx]}{stat.suffix}</strong>
-              <span>{stat.label}</span>
+              <span>{t(stat.key)}</span>
             </div>
           ))}
         </div>
@@ -77,15 +78,15 @@ export default function HomePage() {
         <div className="panel">
           <div className="panel-header">
             <div>
-              <h2>Upcoming Events</h2>
-              <p>Next workshops and hackathons on campus</p>
+              <h2>{t("upcomingEvents")}</h2>
+              <p>{t("upcomingEventsSub")}</p>
             </div>
-            <Link to="/events" className="btn btn-outline btn-sm">View All</Link>
+            <Link to="/events" className="btn btn-outline btn-sm">{t("viewAll")}</Link>
           </div>
 
           <div className="event-row-list">
             {CLUB_DATA.events.slice(0, 3).map((ev) => {
-              const dt = formatDateBox(ev.date);
+              const dt = formatDateBox(ev.date, isAr);
               return (
                 <div className="event-row" key={ev.id}>
                   <div style={{ display: "flex", alignItems: "center", gap: "14px", minWidth: 0 }}>
@@ -95,18 +96,18 @@ export default function HomePage() {
                     </div>
                     <div style={{ minWidth: 0 }}>
                       <div className="card-meta" style={{ marginBottom: "4px" }}>
-                        <span className="badge">{ev.category}</span>
-                        <span>{ev.location}</span>
+                        <span className="badge">{pick(ev, "category")}</span>
+                        <span>{pick(ev, "location")}</span>
                       </div>
-                      <h3 style={{ fontSize: "1.02rem" }}>{ev.title}</h3>
+                      <h3 style={{ fontSize: "1.02rem" }}>{pick(ev, "title")}</h3>
                     </div>
                   </div>
                   <div style={{ display: "flex", gap: "8px", flexShrink: 0 }}>
                     <Link className="btn btn-outline btn-sm" to={`/event-details?id=${encodeURIComponent(ev.id)}`}>
-                      Details
+                      {t("details")}
                     </Link>
                     <Link className="btn btn-primary btn-sm" to={`/register?event=${encodeURIComponent(ev.id)}`}>
-                      Register
+                      {t("register")}
                     </Link>
                   </div>
                 </div>
@@ -118,21 +119,21 @@ export default function HomePage() {
         <div className="panel">
           <div className="panel-header">
             <div>
-              <h2>Latest News</h2>
-              <p>Club announcements &amp; recaps</p>
+              <h2>{t("latestNews")}</h2>
+              <p>{t("latestNewsSub")}</p>
             </div>
-            <Link to="/news" className="btn btn-outline btn-sm">All News</Link>
+            <Link to="/news" className="btn btn-outline btn-sm">{t("allNews")}</Link>
           </div>
 
           <div className="timeline-list">
             {CLUB_DATA.news.slice(0, 3).map((item) => (
               <div className="timeline-item" key={item.id}>
                 <div className="card-meta">
-                  <span className="badge badge-teal">{item.category}</span>
+                  <span className="badge badge-teal">{pick(item, "category")}</span>
                   <span>{item.date}</span>
                 </div>
-                <h4>{item.title}</h4>
-                <p>{item.summary}</p>
+                <h4>{pick(item, "title")}</h4>
+                <p>{pick(item, "summary")}</p>
               </div>
             ))}
           </div>
@@ -142,32 +143,32 @@ export default function HomePage() {
       <section className="panel">
         <div className="panel-header">
           <div>
-            <h2>Technology Tracks</h2>
-            <p>Pick a student track and learn alongside mentors</p>
+            <h2>{t("techTracks")}</h2>
+            <p>{t("techTracksSub")}</p>
           </div>
-          <Link to="/about" className="btn btn-dark btn-sm">Explore Club Tracks</Link>
+          <Link to="/about" className="btn btn-dark btn-sm">{t("exploreTracks")}</Link>
         </div>
 
         <div className="grid-4">
           <div className="card">
-            <span className="badge">01 • Web</span>
-            <h3>Web Development</h3>
-            <p>HTML5, CSS Grid, JavaScript, React, and Firebase cloud integration.</p>
+            <span className="badge">{t("track1Badge")}</span>
+            <h3>{t("track1Title")}</h3>
+            <p>{t("track1Desc")}</p>
           </div>
           <div className="card">
-            <span className="badge badge-teal">02 • Mobile</span>
-            <h3>Mobile Apps</h3>
-            <p>Cross-platform campus tools and responsive mobile UI design.</p>
+            <span className="badge badge-teal">{t("track2Badge")}</span>
+            <h3>{t("track2Title")}</h3>
+            <p>{t("track2Desc")}</p>
           </div>
           <div className="card">
-            <span className="badge">03 • AI</span>
-            <h3>AI &amp; Data Science</h3>
-            <p>Python workflows, analytics, and introductory ML models.</p>
+            <span className="badge">{t("track3Badge")}</span>
+            <h3>{t("track3Title")}</h3>
+            <p>{t("track3Desc")}</p>
           </div>
           <div className="card">
-            <span className="badge badge-teal">04 • Cloud</span>
-            <h3>Cloud &amp; Security</h3>
-            <p>Firestore databases, authentication, and safe coding habits.</p>
+            <span className="badge badge-teal">{t("track4Badge")}</span>
+            <h3>{t("track4Title")}</h3>
+            <p>{t("track4Desc")}</p>
           </div>
         </div>
       </section>

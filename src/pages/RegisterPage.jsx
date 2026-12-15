@@ -3,9 +3,18 @@ import { useSearchParams } from "react-router-dom";
 import { CLUB_DATA } from "../data/clubData";
 import { fetchRegistrations, saveRegistration } from "../services/firebaseService";
 import { isValidEmail } from "../utils/validation";
+import { useLanguage } from "../context/LanguageContext";
+
+const LEVEL_KEY_MAP = {
+  "First Level": "level1",
+  "Second Level": "level2",
+  "Third Level": "level3",
+  "Fourth Level": "level4"
+};
 
 export default function RegisterPage() {
   const [searchParams] = useSearchParams();
+  const { t, pick } = useLanguage();
   const initialEvent = searchParams.get("event");
   const validInitial = CLUB_DATA.events.some((e) => e.id === initialEvent) ? initialEvent : "";
 
@@ -48,29 +57,29 @@ export default function RegisterPage() {
 
     const nextErrors = {};
     if (form.fullName.trim().length < 3) {
-      nextErrors.fullName = "Please enter your full name (at least 3 characters).";
+      nextErrors.fullName = t("errFullName");
     }
     if (!/^\d{6,12}$/.test(form.studentId.trim())) {
-      nextErrors.studentId = "Student ID must be 6 to 12 digits (also used as your login password).";
+      nextErrors.studentId = t("errStudentId");
     }
     if (!isValidEmail(form.email)) {
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = t("errEmail");
     }
     if (!/^[0-9+\-\s]{8,15}$/.test(form.phone.trim())) {
-      nextErrors.phone = "Please enter a valid phone number.";
+      nextErrors.phone = t("errPhone");
     }
     if (!form.level) {
-      nextErrors.level = "Please select your academic level.";
+      nextErrors.level = t("errLevel");
     }
     if (!form.eventId) {
-      nextErrors.eventId = "Please select an event.";
+      nextErrors.eventId = t("errEvent");
     }
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
     const selectedEvent = CLUB_DATA.events.find((ev) => ev.id === form.eventId);
-    const eventTitle = selectedEvent ? selectedEvent.title : form.eventId;
+    const eventTitle = selectedEvent ? pick(selectedEvent, "title") : form.eventId;
 
     setSubmitting(true);
     try {
@@ -81,16 +90,15 @@ export default function RegisterPage() {
         phone: form.phone.trim(),
         level: form.level,
         eventId: form.eventId,
-        eventTitle,
+        eventTitle: selectedEvent ? selectedEvent.title : form.eventId,
         notes: form.notes.trim()
       });
 
-      const modeNote =
-        result.mode === "firebase" ? "Saved to Firebase Firestore!" : "Saved in Local Demo Mode.";
+      const modeNote = result.mode === "firebase" ? t("savedFirestore") : t("savedDemo");
 
       setAlert({
         type: "success",
-        text: `Registration successful! Welcome ${form.fullName.trim()} to "${eventTitle}". (${modeNote})`
+        text: `${t("regSuccessPrefix")} ${form.fullName.trim()} — "${eventTitle}". (${modeNote})`
       });
       setForm({
         fullName: "",
@@ -103,7 +111,7 @@ export default function RegisterPage() {
       });
       loadRecent();
     } catch (err) {
-      setAlert({ type: "error", text: `Failed to submit registration: ${err.message}` });
+      setAlert({ type: "error", text: `${t("regFailed")} ${err.message}` });
     } finally {
       setSubmitting(false);
     }
@@ -113,8 +121,8 @@ export default function RegisterPage() {
     <>
       <section className="page-intro">
         <div>
-          <h1>Event Registration</h1>
-          <p>Reserve your seat for upcoming FIXED Society workshops, seminars, and hackathons.</p>
+          <h1>{t("regIntroTitle")}</h1>
+          <p>{t("regIntroDesc")}</p>
         </div>
       </section>
 
@@ -122,28 +130,31 @@ export default function RegisterPage() {
         <div className="panel">
           <div className="panel-header">
             <div>
-              <h2>Recent Registrations</h2>
-              <p>Live submissions synced from Cloud Firestore</p>
+              <h2>{t("recentRegsTitle")}</h2>
+              <p>{t("recentRegsSub")}</p>
             </div>
           </div>
           {recentError ? (
-            <p style={{ color: "var(--text-muted)" }}>Unable to load registrations: {recentError}</p>
+            <p style={{ color: "var(--text-muted)" }}>{t("unableLoadRegs")} {recentError}</p>
           ) : !recent.length ? (
-            <p style={{ color: "var(--text-muted)" }}>No registrations submitted yet.</p>
+            <p style={{ color: "var(--text-muted)" }}>{t("noRegsYet")}</p>
           ) : (
             <div>
               {recent.map((item, idx) => {
                 const initials = (item.fullName || "ST").trim().slice(0, 2).toUpperCase();
+                const matchedEv = CLUB_DATA.events.find((ev) => ev.id === item.eventId);
+                const localizedEvent = matchedEv ? pick(matchedEv, "title") : (item.eventTitle || item.eventId);
+                const localizedLevel = LEVEL_KEY_MAP[item.level] ? t(LEVEL_KEY_MAP[item.level]) : item.level;
                 return (
                   <div className="reg-item" key={`${item.email}-${idx}`}>
                     <div className="reg-avatar">{initials}</div>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                         <strong>{item.fullName}</strong>
-                        <span className="badge badge-teal">{item.level}</span>
+                        <span className="badge badge-teal">{localizedLevel}</span>
                       </div>
                       <div style={{ fontSize: "0.84rem", color: "var(--text-muted)", marginTop: "3px" }}>
-                        {item.eventTitle || item.eventId}
+                        {localizedEvent}
                       </div>
                     </div>
                   </div>
@@ -156,8 +167,8 @@ export default function RegisterPage() {
         <div className="panel">
           <div className="panel-header">
             <div>
-              <h2>Student Registration Form</h2>
-              <p>Your Student ID also unlocks your Member Portal login</p>
+              <h2>{t("regFormTitle")}</h2>
+              <p>{t("regFormSub")}</p>
             </div>
           </div>
 
@@ -166,11 +177,11 @@ export default function RegisterPage() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="form-grid">
               <div className={`form-group ${errors.fullName ? "has-error" : ""}`}>
-                <label htmlFor="regName">Full Name *</label>
+                <label htmlFor="regName">{t("fullNameLabel")}</label>
                 <input
                   type="text"
                   id="regName"
-                  placeholder="e.g. Omar Mahmoud"
+                  placeholder={t("fullNamePh")}
                   value={form.fullName}
                   onChange={handleChange("fullName")}
                 />
@@ -178,11 +189,11 @@ export default function RegisterPage() {
               </div>
 
               <div className={`form-group ${errors.studentId ? "has-error" : ""}`}>
-                <label htmlFor="regStudentId">Student ID *</label>
+                <label htmlFor="regStudentId">{t("studentIdLabel")}</label>
                 <input
                   type="text"
                   id="regStudentId"
-                  placeholder="e.g. 24010512"
+                  placeholder={t("studentIdPh")}
                   value={form.studentId}
                   onChange={handleChange("studentId")}
                 />
@@ -190,11 +201,11 @@ export default function RegisterPage() {
               </div>
 
               <div className={`form-group ${errors.email ? "has-error" : ""}`}>
-                <label htmlFor="regEmail">University Email *</label>
+                <label htmlFor="regEmail">{t("univEmailLabel")}</label>
                 <input
                   type="email"
                   id="regEmail"
-                  placeholder="student@batechu.edu.eg"
+                  placeholder={t("univEmailPh")}
                   value={form.email}
                   onChange={handleChange("email")}
                 />
@@ -202,11 +213,11 @@ export default function RegisterPage() {
               </div>
 
               <div className={`form-group ${errors.phone ? "has-error" : ""}`}>
-                <label htmlFor="regPhone">Phone Number *</label>
+                <label htmlFor="regPhone">{t("phoneLabel")}</label>
                 <input
                   type="tel"
                   id="regPhone"
-                  placeholder="01012345678"
+                  placeholder={t("phonePh")}
                   value={form.phone}
                   onChange={handleChange("phone")}
                 />
@@ -214,24 +225,24 @@ export default function RegisterPage() {
               </div>
 
               <div className={`form-group ${errors.level ? "has-error" : ""}`}>
-                <label htmlFor="regLevel">Academic Level *</label>
+                <label htmlFor="regLevel">{t("levelLabel")}</label>
                 <select id="regLevel" value={form.level} onChange={handleChange("level")}>
-                  <option value="">-- Select Level --</option>
-                  <option value="First Level">First Level</option>
-                  <option value="Second Level">Second Level</option>
-                  <option value="Third Level">Third Level</option>
-                  <option value="Fourth Level">Fourth Level</option>
+                  <option value="">{t("selectLevelOpt")}</option>
+                  <option value="First Level">{t("level1")}</option>
+                  <option value="Second Level">{t("level2")}</option>
+                  <option value="Third Level">{t("level3")}</option>
+                  <option value="Fourth Level">{t("level4")}</option>
                 </select>
                 <span className="error-text">{errors.level || ""}</span>
               </div>
 
               <div className={`form-group ${errors.eventId ? "has-error" : ""}`}>
-                <label htmlFor="regEvent">Select Event *</label>
+                <label htmlFor="regEvent">{t("selectEventLabel")}</label>
                 <select id="regEvent" value={form.eventId} onChange={handleChange("eventId")}>
-                  <option value="">-- Choose an Event --</option>
+                  <option value="">{t("selectEventOpt")}</option>
                   {CLUB_DATA.events.map((ev) => (
                     <option key={ev.id} value={ev.id}>
-                      {ev.title} ({ev.date})
+                      {pick(ev, "title")} ({ev.date})
                     </option>
                   ))}
                 </select>
@@ -239,11 +250,11 @@ export default function RegisterPage() {
               </div>
 
               <div className="form-group full">
-                <label htmlFor="regNotes">Notes or Experience Level (Optional)</label>
+                <label htmlFor="regNotes">{t("notesLabel")}</label>
                 <textarea
                   id="regNotes"
                   rows="3"
-                  placeholder="Tell us what you hope to learn..."
+                  placeholder={t("notesPh")}
                   value={form.notes}
                   onChange={handleChange("notes")}
                 />
@@ -252,7 +263,7 @@ export default function RegisterPage() {
             </div>
 
             <button type="submit" className="btn btn-primary" style={{ width: "100%" }} disabled={submitting}>
-              {submitting ? "Submitting..." : "Submit Registration"}
+              {submitting ? t("submittingBtn") : t("submitRegBtn")}
             </button>
           </form>
         </div>

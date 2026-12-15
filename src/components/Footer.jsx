@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="workspace-footer">
       <div className="workspace-footer-inner">
@@ -12,39 +15,39 @@ export default function Footer() {
               className="footer-logo-img"
             />
             <div>
-              <strong style={{ color: "var(--text)", fontSize: "1rem" }}>FIXED Society</strong>
+              <strong style={{ color: "var(--text)", fontSize: "1rem" }}>{t("brandName")}</strong>
               <p style={{ marginTop: "4px", fontSize: "0.84rem" }}>
-                Information Technology Department — Borg El Arab Technological University.
+                {t("footerDesc")}
               </p>
             </div>
           </div>
 
           <div className="footer-col">
-            <h4>Discover</h4>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-            <Link to="/events">Events</Link>
-            <Link to="/event-details">Schedule</Link>
+            <h4>{t("discover")}</h4>
+            <Link to="/">{t("navHome")}</Link>
+            <Link to="/about">{t("navAbout")}</Link>
+            <Link to="/events">{t("navEvents")}</Link>
+            <Link to="/event-details">{t("navSchedule")}</Link>
           </div>
 
           <div className="footer-col">
-            <h4>Community</h4>
-            <Link to="/members">Members</Link>
-            <Link to="/news">News</Link>
-            <Link to="/gallery">Gallery</Link>
-            <Link to="/faq">FAQ</Link>
+            <h4>{t("community")}</h4>
+            <Link to="/members">{t("navMembers")}</Link>
+            <Link to="/news">{t("navNews")}</Link>
+            <Link to="/gallery">{t("navGallery")}</Link>
+            <Link to="/faq">{t("navFaq")}</Link>
           </div>
 
           <div className="footer-col">
-            <h4>Portal</h4>
-            <Link to="/register">Register</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/login">Member Login</Link>
+            <h4>{t("portal")}</h4>
+            <Link to="/register">{t("register")}</Link>
+            <Link to="/contact">{t("navContact")}</Link>
+            <Link to="/login">{t("navLogin")}</Link>
           </div>
         </div>
 
         <div className="workspace-footer-bottom">
-          &copy; 2026 FIXED Society. All rights reserved.
+          {t("footerRights")}
         </div>
       </div>
     </footer>

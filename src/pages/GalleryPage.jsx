@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import { CLUB_DATA } from "../data/clubData";
+import { useLanguage } from "../context/LanguageContext";
 
-const GALLERY_CATEGORIES = ["All", "Workshops", "Competitions", "Community"];
+const GALLERY_CATEGORIES = [
+  { value: "All", key: "galCatAll" },
+  { value: "Workshops", key: "galCatWorkshops" },
+  { value: "Competitions", key: "galCatCompetitions" },
+  { value: "Community", key: "galCatCommunity" }
+];
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedItem, setSelectedItem] = useState(null);
+  const { t, pick } = useLanguage();
 
   const filtered = CLUB_DATA.gallery.filter(
     (item) => activeCategory === "All" || item.category === activeCategory
@@ -23,8 +30,8 @@ export default function GalleryPage() {
     <>
       <section className="page-intro">
         <div>
-          <h1>Activity Gallery</h1>
-          <p>Highlights from our workshops, hackathons, and student community meetups. Click any card to preview.</p>
+          <h1>{t("galleryIntroTitle")}</h1>
+          <p>{t("galleryIntroDesc")}</p>
         </div>
       </section>
 
@@ -32,12 +39,12 @@ export default function GalleryPage() {
         <div className="filter-group">
           {GALLERY_CATEGORIES.map((cat) => (
             <button
-              key={cat}
+              key={cat.value}
               type="button"
-              className={`filter-btn ${activeCategory === cat ? "active" : ""}`}
-              onClick={() => setActiveCategory(cat)}
+              className={`filter-btn ${activeCategory === cat.value ? "active" : ""}`}
+              onClick={() => setActiveCategory(cat.value)}
             >
-              {cat}
+              {t(cat.key)}
             </button>
           ))}
         </div>
@@ -47,14 +54,14 @@ export default function GalleryPage() {
         {filtered.map((item, idx) => (
           <article className={`card gallery-card ${idx === 0 ? "featured" : ""}`} key={item.title}>
             <div className="gallery-thumb" onClick={() => setSelectedItem(item)}>
-              <img className="gallery-img" src={item.image} alt={item.title} />
+              <img className="gallery-img" src={item.image} alt={pick(item, "title")} />
             </div>
             <div className="card-meta">
-              <span className="badge">{item.category}</span>
-              <span>{item.date}</span>
+              <span className="badge">{pick(item, "category")}</span>
+              <span>{pick(item, "date")}</span>
             </div>
-            <h3>{item.title}</h3>
-            <p>{item.caption}</p>
+            <h3>{pick(item, "title")}</h3>
+            <p>{pick(item, "caption")}</p>
           </article>
         ))}
       </div>
@@ -78,10 +85,10 @@ export default function GalleryPage() {
             >
               &times;
             </button>
-            <img className="gallery-modal-img" src={selectedItem.image} alt={selectedItem.title} />
-            <h3 id="modalTitle" style={{ marginBottom: "8px" }}>{selectedItem.title}</h3>
+            <img className="gallery-modal-img" src={selectedItem.image} alt={pick(selectedItem, "title")} />
+            <h3 id="modalTitle" style={{ marginBottom: "8px" }}>{pick(selectedItem, "title")}</h3>
             <p style={{ color: "var(--text-muted)" }}>
-              {selectedItem.date} — {selectedItem.caption}
+              {pick(selectedItem, "date")} — {pick(selectedItem, "caption")}
             </p>
           </div>
         </div>

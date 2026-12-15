@@ -1,10 +1,17 @@
 import { useState } from "react";
 import { CLUB_DATA } from "../data/clubData";
+import { useLanguage } from "../context/LanguageContext";
 
-const NEWS_CATEGORIES = ["All", "Announcement", "Achievement", "Recap"];
+const NEWS_CATEGORIES = [
+  { value: "All", key: "newsCatAll" },
+  { value: "Announcement", key: "newsCatAnnouncement" },
+  { value: "Achievement", key: "newsCatAchievement" },
+  { value: "Recap", key: "newsCatRecap" }
+];
 
 export default function NewsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
+  const { t, pick } = useLanguage();
 
   const filtered = CLUB_DATA.news.filter(
     (n) => activeCategory === "All" || n.category === activeCategory
@@ -16,8 +23,8 @@ export default function NewsPage() {
     <>
       <section className="page-intro">
         <div>
-          <h1>News &amp; Announcements</h1>
-          <p>Stay up to date with workshop openings, student competition wins, and campus updates.</p>
+          <h1>{t("newsIntroTitle")}</h1>
+          <p>{t("newsIntroDesc")}</p>
         </div>
       </section>
 
@@ -25,12 +32,12 @@ export default function NewsPage() {
         <div className="filter-group">
           {NEWS_CATEGORIES.map((cat) => (
             <button
-              key={cat}
+              key={cat.value}
               type="button"
-              className={`filter-btn ${activeCategory === cat ? "active" : ""}`}
-              onClick={() => setActiveCategory(cat)}
+              className={`filter-btn ${activeCategory === cat.value ? "active" : ""}`}
+              onClick={() => setActiveCategory(cat.value)}
             >
-              {cat}
+              {t(cat.key)}
             </button>
           ))}
         </div>
@@ -39,12 +46,12 @@ export default function NewsPage() {
       {leadStory && (
         <article className="news-lead">
           <div className="card-meta" style={{ marginBottom: "10px" }}>
-            <span className="badge">Featured • {leadStory.category}</span>
+            <span className="badge">{t("featuredPrefix")} {pick(leadStory, "category")}</span>
             <span>{leadStory.date}</span>
           </div>
-          <h2 style={{ fontSize: "1.5rem", marginBottom: "8px" }}>{leadStory.title}</h2>
-          <p style={{ color: "var(--text-muted)", marginBottom: "8px" }}>{leadStory.summary}</p>
-          <p style={{ fontSize: "0.95rem" }}>{leadStory.content}</p>
+          <h2 style={{ fontSize: "1.5rem", marginBottom: "8px" }}>{pick(leadStory, "title")}</h2>
+          <p style={{ color: "var(--text-muted)", marginBottom: "8px" }}>{pick(leadStory, "summary")}</p>
+          <p style={{ fontSize: "0.95rem" }}>{pick(leadStory, "content")}</p>
         </article>
       )}
 
@@ -52,12 +59,12 @@ export default function NewsPage() {
         {restStories.map((n) => (
           <article className="card" key={n.id}>
             <div className="card-meta">
-              <span className="badge badge-teal">{n.category}</span>
+              <span className="badge badge-teal">{pick(n, "category")}</span>
               <span>{n.date}</span>
             </div>
-            <h3>{n.title}</h3>
-            <p>{n.summary}</p>
-            <p style={{ fontSize: "0.88rem", color: "var(--text)" }}>{n.content}</p>
+            <h3>{pick(n, "title")}</h3>
+            <p>{pick(n, "summary")}</p>
+            <p style={{ fontSize: "0.88rem", color: "var(--text)" }}>{pick(n, "content")}</p>
           </article>
         ))}
       </div>

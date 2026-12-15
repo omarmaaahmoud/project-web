@@ -1,36 +1,46 @@
 import { Link, useLocation } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext";
 
-const ROUTE_TITLES = {
-  "/": "Dashboard Overview",
-  "/about": "About FIXED Society",
-  "/events": "Events & Workshops",
-  "/event-details": "Event Schedule & Details",
-  "/members": "Club Leadership & Members",
-  "/news": "News & Announcements",
-  "/gallery": "Activity Gallery",
-  "/register": "Event Registration",
-  "/contact": "Contact Us",
-  "/faq": "Frequently Asked Questions",
-  "/login": "Member Portal"
+const ROUTE_TITLE_KEYS = {
+  "/": "titleHome",
+  "/about": "titleAbout",
+  "/events": "titleEvents",
+  "/event-details": "titleSchedule",
+  "/members": "titleMembers",
+  "/news": "titleNews",
+  "/gallery": "titleGallery",
+  "/register": "titleRegister",
+  "/contact": "titleContact",
+  "/faq": "titleFaq",
+  "/login": "titleLogin"
 };
 
 export default function TopBar({ onOpenSidebar }) {
   const { pathname } = useLocation();
-  const pageTitle = ROUTE_TITLES[pathname] || "Club Portal";
+  const { t, toggleLanguage } = useLanguage();
+  const titleKey = ROUTE_TITLE_KEYS[pathname] || "titleHome";
+  const pageTitle = t(titleKey);
 
   return (
     <header className="topbar">
       <div className="topbar-left">
         <div>
-          <span className="topbar-crumb">FIXED Society /</span>
+          <span className="topbar-crumb">{t("crumbPrefix")}</span>
           <strong className="topbar-title">{pageTitle}</strong>
         </div>
       </div>
 
       <div className="topbar-actions">
-        <span className="campus-pill">IT Dept • Level 2</span>
+        <span className="campus-pill">{t("deptLevel")}</span>
+        <button
+          type="button"
+          className="btn btn-outline btn-sm lang-toggle-btn"
+          onClick={toggleLanguage}
+        >
+          {t("langSwitchLabel")}
+        </button>
         <Link to="/register" className="btn btn-primary btn-sm">
-          + Join Event
+          {t("joinEventBtn")}
         </Link>
         <button
           type="button"

@@ -1,12 +1,19 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CLUB_DATA } from "../data/clubData";
+import { useLanguage } from "../context/LanguageContext";
 
-const CATEGORIES = ["All", "Workshop", "Hackathon", "Seminar"];
+const CATEGORIES = [
+  { value: "All", key: "catAll" },
+  { value: "Workshop", key: "catWorkshop" },
+  { value: "Hackathon", key: "catHackathon" },
+  { value: "Seminar", key: "catSeminar" }
+];
 
 export default function EventsPage() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const { t, pick } = useLanguage();
 
   const query = search.trim().toLowerCase();
   const selected = activeCategory.toLowerCase();
@@ -16,10 +23,9 @@ export default function EventsPage() {
     const matchesCategory = selected === "all" || category === selected;
     const matchesQuery =
       !query ||
-      ev.title.toLowerCase().includes(query) ||
-      ev.location.toLowerCase().includes(query) ||
-      ev.summary.toLowerCase().includes(query) ||
-      category.includes(query);
+      [ev.title, ev.titleAr, ev.location, ev.locationAr, ev.summary, ev.summaryAr, ev.category, ev.categoryAr]
+        .filter(Boolean)
+        .some((val) => val.toLowerCase().includes(query));
     return matchesCategory && matchesQuery;
   });
 
@@ -27,29 +33,29 @@ export default function EventsPage() {
     <>
       <section className="page-intro">
         <div>
-          <h1>Upcoming Events</h1>
-          <p>Browse workshops, seminars, and hackathons. Filter by category or search by topic and location.</p>
+          <h1>{t("upcomingEvents")}</h1>
+          <p>{t("eventsIntroDesc")}</p>
         </div>
-        <Link to="/register" className="btn btn-white">Register Seat</Link>
+        <Link to="/register" className="btn btn-white">{t("registerSeatBtn")}</Link>
       </section>
 
       <div className="toolbar">
         <div className="filter-group">
           {CATEGORIES.map((cat) => (
             <button
-              key={cat}
+              key={cat.value}
               type="button"
-              className={`filter-btn ${activeCategory === cat ? "active" : ""}`}
-              onClick={() => setActiveCategory(cat)}
+              className={`filter-btn ${activeCategory === cat.value ? "active" : ""}`}
+              onClick={() => setActiveCategory(cat.value)}
             >
-              {cat}
+              {t(cat.key)}
             </button>
           ))}
         </div>
         <input
           type="search"
           className="search-input"
-          placeholder="Search events or locations..."
+          placeholder={t("searchEventsPlaceholder")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -60,30 +66,30 @@ export default function EventsPage() {
           filtered.map((ev) => (
             <article className="card" key={ev.id}>
               <div className="card-meta">
-                <span className="badge">{ev.category}</span>
+                <span className="badge">{pick(ev, "category")}</span>
                 <span>{ev.date}</span>
-                <span>• {ev.time}</span>
+                <span>• {pick(ev, "time")}</span>
               </div>
-              <h3>{ev.title}</h3>
-              <p>{ev.summary}</p>
+              <h3>{pick(ev, "title")}</h3>
+              <p>{pick(ev, "summary")}</p>
               <div className="card-meta">
-                <span><strong>Location:</strong> {ev.location}</span>
-                <span><strong>Speaker:</strong> {ev.speaker}</span>
-                <span><strong>Seats:</strong> {ev.seats}</span>
+                <span><strong>{t("locationLabel")}</strong> {pick(ev, "location")}</span>
+                <span><strong>{t("speakerLabel")}</strong> {pick(ev, "speaker")}</span>
+                <span><strong>{t("seatsLabel")}</strong> {ev.seats}</span>
               </div>
               <div className="card-footer">
                 <Link className="btn btn-outline btn-sm" to={`/event-details?id=${encodeURIComponent(ev.id)}`}>
-                  View Schedule
+                  {t("viewSchedule")}
                 </Link>
                 <Link className="btn btn-primary btn-sm" to={`/register?event=${encodeURIComponent(ev.id)}`}>
-                  Register Now
+                  {t("registerNow")}
                 </Link>
               </div>
             </article>
           ))
         ) : (
           <div className="empty-state" style={{ gridColumn: "1 / -1" }}>
-            No events match your search.
+            {t("noEventsMatch")}
           </div>
         )}
       </div>

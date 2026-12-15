@@ -3,7 +3,7 @@
    Sidebar Portal Architecture | Midnight Charcoal + Sunset Coral & Teal
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 :root {
   --primary: #f97316;
@@ -53,6 +53,54 @@ body {
 
 h1, h2, h3, h4, .sidebar-brand strong {
   font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+html[dir="rtl"] body {
+  font-family: "Cairo", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .sidebar-brand strong,
+html[dir="rtl"] .stat-tile strong {
+  font-family: "Cairo", "Outfit", sans-serif;
+}
+
+html[dir="rtl"] .app-shell,
+html[dir="rtl"] .sidebar-top,
+html[dir="rtl"] .sidebar-brand,
+html[dir="rtl"] .sidebar-nav a,
+html[dir="rtl"] .user-chip {
+  flex-direction: row;
+}
+
+html[dir="rtl"] .timeline-list {
+  border-left: none;
+  border-right: 2px solid var(--primary-border);
+  padding-left: 0;
+  padding-right: 18px;
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+html[dir="rtl"] .timeline-item::before {
+  left: auto;
+  right: -25px;
+}
+
+html[dir="rtl"] .faq-question {
+  text-align: right;
+}
+
+html[dir="rtl"] .modal-close {
+  right: auto;
+  left: 16px;
 }
 
 a {
@@ -1349,10 +1397,14 @@ img {
     text-overflow: ellipsis;
   }
 
+  .topbar-actions {
+    gap: 6px;
+  }
+
   .topbar-actions .btn {
     white-space: nowrap;
-    padding: 6px 11px;
-    font-size: 0.78rem;
+    padding: 6px 9px;
+    font-size: 0.76rem;
   }
 
   .campus-pill {

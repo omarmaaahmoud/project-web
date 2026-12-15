@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { saveContactMessage } from "../services/firebaseService";
 import { isValidEmail } from "../utils/validation";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function ContactPage() {
+  const { t } = useLanguage();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [errors, setErrors] = useState({});
   const [alert, setAlert] = useState(null);
@@ -17,10 +19,10 @@ export default function ContactPage() {
     setAlert(null);
 
     const nextErrors = {};
-    if (form.name.trim().length < 3) nextErrors.name = "Name must be at least 3 characters.";
-    if (!isValidEmail(form.email)) nextErrors.email = "Please enter a valid email address.";
-    if (form.subject.trim().length < 3) nextErrors.subject = "Please enter a subject.";
-    if (form.message.trim().length < 10) nextErrors.message = "Message must be at least 10 characters.";
+    if (form.name.trim().length < 3) nextErrors.name = t("errContactName");
+    if (!isValidEmail(form.email)) nextErrors.email = t("errEmail");
+    if (form.subject.trim().length < 3) nextErrors.subject = t("errContactSubject");
+    if (form.message.trim().length < 10) nextErrors.message = t("errContactMsg");
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -33,15 +35,14 @@ export default function ContactPage() {
         subject: form.subject.trim(),
         message: form.message.trim()
       });
-      const modeNote =
-        result.mode === "firebase" ? "Saved to Firebase Firestore!" : "Saved in Local Demo Mode.";
+      const modeNote = result.mode === "firebase" ? t("savedFirestore") : t("savedDemo");
       setAlert({
         type: "success",
-        text: `Thank you, ${form.name.trim()}! Your message has been sent. (${modeNote})`
+        text: `${t("contactSuccess")} (${form.name.trim()} — ${modeNote})`
       });
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch (err) {
-      setAlert({ type: "error", text: `Error sending message: ${err.message}` });
+      setAlert({ type: "error", text: `${t("contactError")} ${err.message}` });
     } finally {
       setSubmitting(false);
     }
@@ -51,8 +52,8 @@ export default function ContactPage() {
     <>
       <section className="page-intro">
         <div>
-          <h1>Contact Us</h1>
-          <p>Have a question, workshop idea, or partnership inquiry? Reach out to our student board.</p>
+          <h1>{t("contactIntroTitle")}</h1>
+          <p>{t("contactIntroDesc")}</p>
         </div>
       </section>
 
@@ -60,8 +61,8 @@ export default function ContactPage() {
         <div className="panel">
           <div className="panel-header">
             <div>
-              <h2>Campus Office</h2>
-              <p>Visit us during university break hours</p>
+              <h2>{t("campusOffice")}</h2>
+              <p>{t("campusOfficeSub")}</p>
             </div>
           </div>
           <div className="info-list">
@@ -69,35 +70,35 @@ export default function ContactPage() {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
               </svg>
-              <div><strong>University:</strong> Borg El Arab Technological University</div>
+              <div><strong>{t("univLabel")}</strong> {t("univName")}</div>
             </div>
             <div className="info-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                 <path d="M6 12v5c3 3 9 3 12 0v-5" />
               </svg>
-              <div><strong>Faculty:</strong> Faculty of Industrial Technology and Energy</div>
+              <div><strong>{t("facultyLabel")}</strong> {t("facultyName")}</div>
             </div>
             <div className="info-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                 <circle cx="12" cy="10" r="3" />
               </svg>
-              <div><strong>Department:</strong> Information Technology (Building B, Room 204)</div>
+              <div><strong>{t("deptLabel")}</strong> {t("deptName")}</div>
             </div>
             <div className="info-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
-              <div><strong>Office Hours:</strong> Sunday – Wednesday, 11:00 AM – 2:00 PM</div>
+              <div><strong>{t("hoursLabel")}</strong> {t("hoursValue")}</div>
             </div>
             <div className="info-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />
               </svg>
-              <div><strong>Email:</strong> fixedsociety@batechu.edu.eg</div>
+              <div><strong>{t("emailLabel")}</strong> fixedsociety@batechu.edu.eg</div>
             </div>
           </div>
         </div>
@@ -105,8 +106,8 @@ export default function ContactPage() {
         <div className="panel">
           <div className="panel-header">
             <div>
-              <h2>Send a Message</h2>
-              <p>Messages are stored directly in Cloud Firestore</p>
+              <h2>{t("sendMsgTitle")}</h2>
+              <p>{t("sendMsgSub")}</p>
             </div>
           </div>
 
@@ -114,11 +115,11 @@ export default function ContactPage() {
 
           <form onSubmit={handleSubmit} noValidate>
             <div className={`form-group ${errors.name ? "has-error" : ""}`}>
-              <label htmlFor="contactName">Your Name *</label>
+              <label htmlFor="contactName">{t("yourNameLabel")}</label>
               <input
                 type="text"
                 id="contactName"
-                placeholder="Full Name"
+                placeholder={t("yourNamePh")}
                 value={form.name}
                 onChange={handleChange("name")}
               />
@@ -126,11 +127,11 @@ export default function ContactPage() {
             </div>
 
             <div className={`form-group ${errors.email ? "has-error" : ""}`}>
-              <label htmlFor="contactEmail">Email Address *</label>
+              <label htmlFor="contactEmail">{t("emailAddrLabel")}</label>
               <input
                 type="email"
                 id="contactEmail"
-                placeholder="name@example.com"
+                placeholder={t("emailAddrPh")}
                 value={form.email}
                 onChange={handleChange("email")}
               />
@@ -138,11 +139,11 @@ export default function ContactPage() {
             </div>
 
             <div className={`form-group ${errors.subject ? "has-error" : ""}`}>
-              <label htmlFor="contactSubject">Subject *</label>
+              <label htmlFor="contactSubject">{t("subjectLabel")}</label>
               <input
                 type="text"
                 id="contactSubject"
-                placeholder="e.g. Volunteering as a Mentor"
+                placeholder={t("subjectPh")}
                 value={form.subject}
                 onChange={handleChange("subject")}
               />
@@ -150,11 +151,11 @@ export default function ContactPage() {
             </div>
 
             <div className={`form-group ${errors.message ? "has-error" : ""}`}>
-              <label htmlFor="contactMessage">Message *</label>
+              <label htmlFor="contactMessage">{t("messageLabel")}</label>
               <textarea
                 id="contactMessage"
                 rows="4"
-                placeholder="Write your message here..."
+                placeholder={t("messagePh")}
                 value={form.message}
                 onChange={handleChange("message")}
               />
@@ -162,7 +163,7 @@ export default function ContactPage() {
             </div>
 
             <button type="submit" className="btn btn-primary" style={{ width: "100%" }} disabled={submitting}>
-              {submitting ? "Sending..." : "Send Message"}
+              {submitting ? t("sendingBtn") : t("sendMsgBtn")}
             </button>
           </form>
         </div>

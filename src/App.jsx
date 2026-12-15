@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import { LanguageProvider } from "./context/LanguageContext";
 import Sidebar from "./components/Sidebar";
 import TopBar from "./components/TopBar";
 import Footer from "./components/Footer";
@@ -27,31 +28,33 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <HashRouter>
-      <ScrollToTop />
-      <div className="app-shell">
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <div className="app-main-wrap">
-          <TopBar onOpenSidebar={() => setSidebarOpen(true)} />
-          <main className="workspace-content">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/events" element={<EventsPage />} />
-              <Route path="/event-details" element={<EventDetailsPage />} />
-              <Route path="/members" element={<MembersPage />} />
-              <Route path="/news" element={<NewsPage />} />
-              <Route path="/gallery" element={<GalleryPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/faq" element={<FaqPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </main>
-          <Footer />
+    <LanguageProvider>
+      <HashRouter>
+        <ScrollToTop />
+        <div className="app-shell">
+          <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+          <div className="app-main-wrap">
+            <TopBar onOpenSidebar={() => setSidebarOpen(true)} />
+            <main className="workspace-content">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/events" element={<EventsPage />} />
+                <Route path="/event-details" element={<EventDetailsPage />} />
+                <Route path="/members" element={<MembersPage />} />
+                <Route path="/news" element={<NewsPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
+                <Route path="/register" element={<RegisterPage />} />
+                <Route path="/contact" element={<ContactPage />} />
+                <Route path="/faq" element={<FaqPage />} />
+                <Route path="/login" element={<LoginPage />} />
+                <Route path="*" element={<HomePage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
         </div>
-      </div>
-    </HashRouter>
+      </HashRouter>
+    </LanguageProvider>
   );
 }
